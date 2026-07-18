@@ -1,17 +1,27 @@
 {
   "expo": {
-    "name": "GiborS-App",
-    "slug": "GiborS-App",
+    "name": "GiborSec",
+    "slug": "giborsec",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "giborsapp",
+    "scheme": "giborsec",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": false,
+      "bundleIdentifier": "com.giborsec.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "GiborSec necesita la cámara para escanear códigos QR y verificar enlaces sospechosos.",
+        "NSMicrophoneUsageDescription": "GiborSec usa el micrófono para detectar voces sintéticas (deepfake) durante llamadas.",
+        "NSContactsUsageDescription": "GiborSec accede a tus contactos para identificar llamadas conocidas y protegerte mejor.",
+        "NSFaceIDUsageDescription": "Usa Face ID para proteger el acceso a GiborSec.",
+        "NSPhotoLibraryUsageDescription": "GiborSec puede usar tu galería para actualizar tu foto de perfil."
+      }
     },
     "android": {
+      "package": "com.giborsec.app",
+      "versionCode": 1,
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -19,7 +29,17 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.READ_CONTACTS",
+        "android.permission.READ_CALL_LOG",
+        "android.permission.USE_BIOMETRIC",
+        "android.permission.USE_FINGERPRINT",
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "android.permission.VIBRATE"
+      ]
     },
     "web": {
       "output": "static",
@@ -27,6 +47,15 @@
     },
     "plugins": [
       "expo-router",
+      "expo-local-authentication",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/images/icon.png",
+          "color": "#3D7A5A",
+          "sounds": []
+        }
+      ],
       [
         "expo-splash-screen",
         {
@@ -43,6 +72,11 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "YOUR_EAS_PROJECT_ID"
+      }
     }
   }
 }
